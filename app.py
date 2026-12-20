@@ -615,11 +615,42 @@ def modify_recipe(res, instruction):
     return new
 
 # ======================= DISH PHOTO (free, real photos) =======================
+
+FALLBACK_PHOTOS = {
+    "biryani": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8",
+    "karahi": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398",
+    "daal": "https://images.unsplash.com/photo-1546833999-b9f581a1996d",
+    "chawal": "https://images.unsplash.com/photo-1512058564366-18510be2db19",
+    "nihari": "https://images.unsplash.com/photo-1585937421612-70a008356fbe",
+    "haleem": "https://images.unsplash.com/photo-1585937421612-70a008356fbe",
+    "kabab": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0",
+    "saag": "https://images.unsplash.com/photo-1576107232684-1279f390859f",
+    "palak": "https://images.unsplash.com/photo-1576107232684-1279f390859f",
+    "qeema": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398",
+    "aloo": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc",
+    "bhindi": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc",
+    "chai": "https://images.unsplash.com/photo-1576092768241-dec231879fc3",
+    "kheer": "https://images.unsplash.com/photo-1551024709-8f23befc6f87",
+    "default": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46"
+}
+
+def get_fallback_photo(dish):
+    if not dish:
+        return FALLBACK_PHOTOS["default"] + "?w=800&auto=format&fit=crop"
+    dish_lower = str(dish).lower()
+    for key, url in FALLBACK_PHOTOS.items():
+        if key in dish_lower:
+            return url + "?w=800&auto=format&fit=crop"
+    return FALLBACK_PHOTOS["default"] + "?w=800&auto=format&fit=crop"
+
 def find_photo(dish):
-    # Wikipedia gives real photos. LLMs invent fake image links, so we do not ask them.
-    for query in (dish, dish + " Pakistani food"):
+    if not dish:
+        return get_fallback_photo(dish)
+    clean_dish = re.sub(r"\(.*\)", "", str(dish)).strip()
+    queries = [clean_dish, clean_dish + " Pakistani food", clean_dish + " dish", str(dish)]
+    for query in queries:
         try:
-            r = requests.get("https://en.wikipedia.org/w/api.php", timeout=8,
+            r = requests.get("https://en.wikipedia.org/w/api.php", timeout=4,
                              headers={"User-Agent": "AIChefHackathon/1.0"},
                              params={"action": "query", "generator": "search", "gsrsearch": query,
                                      "gsrlimit": 5, "prop": "pageimages", "piprop": "thumbnail",
@@ -630,7 +661,7 @@ def find_photo(dish):
                     return p["thumbnail"]["source"]
         except Exception:
             pass
-    return None
+    return get_fallback_photo(dish)
 
 # ======================= LOOK AND FEEL (soft dark, phone + PC) =======================
 CSS = """
@@ -811,8 +842,9 @@ def change_recipe(res, instruction):
 def show_result(res):
     r, check, shopping, budget = res["recipe"], res["check"], res["shopping"], res["budget"]
     st.markdown('<div class="title">Your recipe 🍽️</div>', unsafe_allow_html=True)
-    if res.get("photo"):
-        st.image(res["photo"], caption=r.get("dish", ""))
+    photo = res.get("photo") or find_photo(r.get("dish_english_for_photo") or r.get("dish", ""))
+    if photo:
+        st.image(photo, caption=r.get("dish", ""))
     diff = str(r.get("difficulty", "")).title()
     diff_chip = {"Easy": "🟢 Easy", "Medium": "🟡 Medium", "Hard": "🔴 Hard"}.get(diff, "")
     chips = "".join(f'<span class="chip">{esc(x)}</span>' for x in (
@@ -822,6 +854,12 @@ def show_result(res):
         f"⏱️ Total {r.get('time_minutes', '?')} min", f"👨‍👩‍👧 {r.get('serves', '?')} people") if x)
     st.markdown(f'<div class="card" dir="auto"><h2>{esc(r.get("dish"))}</h2>'
                 f'<p>{esc(r.get("intro"))}</p>{chips}</div>', unsafe_allow_html=True)
+    c_s1, c_s2 = st.columns([3, 1])
+    with c_s1:
+        sp = st.pills("👨‍👩‍👧 Adjust people / servings", PEOPLE, key="main_serve_pills", default=int(r.get("serves", 4)))
+    with c_s2:
+        if st.button("↔️ Rescale", key="main_serve_btn") and sp and sp != int(r.get("serves", 4)):
+            change_recipe(res, f"Change it to serve {sp} people. Scale all amounts and qty_kg.")
 
     cls, text = verify_label(res)
     st.markdown(f'<div class="{cls}">{text}<br><small>AI check only. Not yet verified against recipe books.</small></div>',
@@ -1392,6 +1430,7 @@ def screen_dish():
     if fresh and heard:
         D["wish"] = heard
     wish, variant = dish_picker()
+    w_pills("👨‍👩‍👧 How many people are eating?", PEOPLE, "w_people")
     if st.button("➡️ Next", key="dish_next", disabled=not wish.strip()):
         D["wish"] = apply_variant(wish, variant)
         go("health")
@@ -1401,6 +1440,7 @@ def screen_have():
     st.caption("Add by photo, typing or voice. Then open a drawer, tap what you have and set the amount.")
     input_tabs()
     drawers()
+    w_pills("👨‍👩‍👧 How many people are eating?", PEOPLE, "w_people")
     if D["path"] == "dish":
         c1, c2 = st.columns(2)
         if c1.button("👩‍🍳 Show me the recipe", key="have_cook", disabled=not collect_have()):
@@ -1413,7 +1453,8 @@ def screen_have():
 def screen_health():
     st.markdown('<div class="title">Healthy or normal? 🥗</div>', unsafe_allow_html=True)
     st.caption(summary_line())
-    with st.expander("⚙️ People, budget, region and more (optional)"):
+    w_pills("👨‍👩‍👧 How many people are eating?", PEOPLE, "w_people")
+    with st.expander("⚙️ Budget, region and more options (optional)"):
         options_panel()
     st.caption("Tap one card to continue.")
     with st.container(key="cards"):
@@ -1449,7 +1490,7 @@ def render_ideas(classic=False):
     if not D["ideas"]:
         st.warning("No ideas this time. Try again.")
     for n, d in enumerate(D["ideas"]):
-        photo = D["photo_cache"].get(d["dish"])
+        photo = D["photo_cache"].get(d["dish"]) or find_photo(d.get("dish"))
         if photo:
             st.image(photo)
         buy = ", ".join(str(x) for x in (d.get("need_to_buy") or [])) or "nothing"
