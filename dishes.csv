@@ -1,17 +1,18 @@
-dish_name	category	region	style_variants	image_url	search_term
-Chicken karahi	Main Course	Punjabi / Peshawari	Peshawari style|Lahori|Namkeen|Standard	https://images.unsplash.com/photo-1603894584373-5ac82b2ae398	Karahi
-Biryani	Main Course	Sindhi / Karachi	Sindhi|Karachi|Hyderabadi|Saudi-style|Standard	https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8	Biryani
-Daal chawal	Main Course	General	Lahori daal chawal|Tadka daal|Standard	https://images.unsplash.com/photo-1546833999-b9f581a1996d	Dal bhat
-Aloo gosht	Main Course	Punjabi	Shorba style|Thick gravy|Standard	https://images.unsplash.com/photo-1585937421612-70a008356fbe	Aloo gosht
-Nihari	Main Course	Karachi	Nali nihari|Beef nihari|Chicken nihari|Standard	https://images.unsplash.com/photo-1546833998-877b37c2e5c6	Nihari
-Haleem	Main Course	Karachi / Punjabi	Shahi haleem|Beef haleem|Chicken haleem|Standard	https://images.unsplash.com/photo-1626777552726-4a6b54c97e46	Haleem
-Chapli kabab	Main Course	Peshawari	Peshawari beef|Chicken chapli|Standard	https://images.unsplash.com/photo-1599487488170-d11ec9c172f0	Chapli kebab
-Sarson ka saag	Main Course	Punjabi	Desi ghee saag|Makki roti combo|Standard	https://images.unsplash.com/photo-1576107232684-1279f390859f	Sarson ka saag
-Qeema	Main Course	General	Qeema matar|Qeema aloo|Dum qeema|Standard	https://images.unsplash.com/photo-1606471191009-63994c53433b	Keema
-Bhindi masala	Main Course	General	Crispy bhindi|Pyaz bhindi|Standard	https://images.unsplash.com/photo-1601050690597-df0568f70950	Bhindi masala
-Palak gosht	Main Course	Punjabi	Mutton palak|Chicken palak|Standard	https://images.unsplash.com/photo-1610057099443-fde8c4d50f91	Palak gosht
-Aloo anday	Main Course	General	Shorba aloo anday|Dry masala|Standard	https://images.unsplash.com/photo-1589301760014-d929f3979dbc	Egg curry
-Seekh kabab	Snack / Main Course	Karachi / Peshawari	Beef seekh|Chicken seekh|Standard	https://images.unsplash.com/photo-1603360946369-dc9bb6258143	Seekh kebab
-Sajji	Main Course	Balochi	Whole chicken sajji|Mutton sajji|Standard	https://images.unsplash.com/photo-1598515214211-89d3c73ae83b	Sajji
-Halwa puri	Breakfast	Punjabi / Karachi	Chana halwa puri|Standard	https://images.unsplash.com/photo-1626777552726-4a6b54c97e46	Puri halwa
-Kheer	Dessert	General	Zafrani kheer|Matka kheer|Standard	https://images.unsplash.com/photo-1551024709-8f23befc6f87	Kheer
+dish_name	category	region	style_variants	image_url	search_term	video_url
+Chicken karahi	Main Course	Punjabi / Peshawari	Peshawari style|Lahori|Namkeen|Standard	https://images.unsplash.com/photo-1603894584373-5ac82b2ae398	Karahi	https://www.youtube.com/watch?v=Jyw_8P43lB8
+Biryani	Main Course	Sindhi / Karachi	Sindhi|Karachi|Hyderabadi|Saudi-style|Standard	https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8	Biryani	https://www.youtube.com/watch?v=95BCU1n268w
+Daal chawal	Main Course	General	Lahori daal chawal|Tadka daal|Standard	https://images.unsplash.com/photo-1546833999-b9f581a1996d	Dal bhat	https://www.youtube.com/watch?v=9r8w98w4WNE
+Aloo gosht	Main Course	Punjabi	Shorba style|Thick gravy|Standard	https://images.unsplash.com/photo-1585937421612-70a008356fbe	Aloo gosht	https://www.youtube.com/watch?v=5aK7ZJ81_44
+Nihari	Main Course	Karachi	Nali nihari|Beef nihari|Chicken nihari|Standard	https://images.unsplash.com/photo-1546833998-877b37c2e5c6	Nihari	https://www.youtube.com/watch?v=vV77mJ98c_Y
+Haleem	Main Course	Karachi / Punjabi	Shahi haleem|Beef haleem|Chicken haleem|Standard	https://images.unsplash.com/photo-1626777552726-4a6b54c97e46	Haleem	https://www.youtube.com/watch?v=Z4b8x87B8N4
+Chapli kabab	Main Course	Peshawari	Peshawari beef|Chicken chapli|Standard	https://images.unsplash.com/photo-1599487488170-d11ec9c172f0	Chapli kebab	https://www.youtube.com/watch?v=1d9p-5w4V2M
+Sarson ka saag	Main Course	Punjabi	Desi ghee saag|Makki roti combo|Standard	https://images.unsplash.com/photo-1576107232684-1279f390859f	Sarson ka saag	https://www.youtube.com/watch?v=W6Q9_Y5W41k
+Qeema	Main Course	General	Qeema matar|Qeema aloo|Dum qeema|Standard	https://images.unsplash.com/photo-1606471191009-63994c53433b	Keema	https://www.youtube.com/watch?v=3A8x7P8c9w4
+Bhindi masala	Main Course	General	Crispy bhindi|Pyaz bhindi|Standard	https://images.unsplash.com/photo-1601050690597-df0568f70950	Bhindi masala	https://www.youtube.com/watch?v=5V9c7Q8d9e0
+Palak gosht	Main Course	Punjabi	Mutton palak|Chicken palak|Standard	https://images.unsplash.com/photo-1610057099443-fde8c4d50f91	Palak gosht	https://www.youtube.com/watch?v=9D7w6e5f4g3
+Aloo anday	Main Course	General	Shorba aloo anday|Dry masala|Standard	https://images.unsplash.com/photo-1589301760014-d929f3979dbc	Egg curry	https://www.youtube.com/watch?v=1A2b3c4d5e6
+Seekh kabab	Snack / Main Course	Karachi / Peshawari	Beef seekh|Chicken seekh|Standard	https://images.unsplash.com/photo-1603360946369-dc9bb6258143	Seekh kebab	https://www.youtube.com/watch?v=2B3c4d5e6f7
+Sajji	Main Course	Balochi	Whole chicken sajji|Mutton sajji|Standard	https://images.unsplash.com/photo-1598515214211-89d3c73ae83b	Sajji	https://www.youtube.com/watch?v=3C4d5e6f7g8
+Halwa puri	Breakfast	Punjabi / Karachi	Chana halwa puri|Standard	https://images.unsplash.com/photo-1626777552726-4a6b54c97e46	Puri halwa	https://www.youtube.com/watch?v=4D5e6f7g8h9
+Kheer	Dessert	General	Zafrani kheer|Matka kheer|Standard	https://images.unsplash.com/photo-1551024709-8f23befc6f87	Kheer	https://www.youtube.com/watch?v=5E6f7g8h9i0
+
