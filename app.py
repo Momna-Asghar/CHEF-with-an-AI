@@ -218,18 +218,35 @@ def get_steps(recipe):
 # ======================= DATA CSV LOADERS =======================
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
+DISH_PHOTO_MAP = {}
+DISH_SEARCH_MAP = {}
+
 def load_dishes():
+    global DISH_PHOTO_MAP, DISH_SEARCH_MAP
     path = os.path.join(DATA_DIR, "dishes.csv")
+    dishes_list = []
     if os.path.exists(path):
         try:
             import pandas as pd
             df = pd.read_csv(path)
             if "dish_name" in df.columns:
-                return df["dish_name"].dropna().tolist()
+                dishes_list = df["dish_name"].dropna().tolist()
+                for _, row in df.iterrows():
+                    d_name = str(row["dish_name"]).strip()
+                    norm = normalize(d_name)
+                    if "image_url" in row and pd.notna(row["image_url"]):
+                        DISH_PHOTO_MAP[norm] = str(row["image_url"]).strip()
+                        DISH_PHOTO_MAP[d_name] = str(row["image_url"]).strip()
+                    if "search_term" in row and pd.notna(row["search_term"]):
+                        DISH_SEARCH_MAP[norm] = str(row["search_term"]).strip()
+                        DISH_SEARCH_MAP[d_name] = str(row["search_term"]).strip()
+                if dishes_list:
+                    return dishes_list
         except Exception:
             pass
     return ["Chicken karahi", "Biryani", "Daal chawal", "Aloo gosht", "Nihari", "Haleem",
-            "Chapli kabab", "Sarson ka saag", "Qeema", "Bhindi masala", "Palak gosht", "Aloo anday"]
+            "Chapli kabab", "Sarson ka saag", "Qeema", "Bhindi masala", "Palak gosht", "Aloo anday",
+            "Seekh kabab", "Sajji", "Halwa puri", "Kheer"]
 
 def load_prices():
     path = os.path.join(DATA_DIR, "prices.csv")
@@ -646,8 +663,21 @@ def get_fallback_photo(dish):
 def find_photo(dish):
     if not dish:
         return get_fallback_photo(dish)
-    clean_dish = re.sub(r"\(.*\)", "", str(dish)).strip()
-    queries = [clean_dish, clean_dish + " Pakistani food", clean_dish + " dish", str(dish)]
+    dish_str = str(dish).strip()
+    norm = normalize(dish_str)
+    
+    # Check direct mapping from dishes.csv first
+    if norm in DISH_PHOTO_MAP:
+        return DISH_PHOTO_MAP[norm]
+    if dish_str in DISH_PHOTO_MAP:
+        return DISH_PHOTO_MAP[dish_str]
+    for k, url in DISH_PHOTO_MAP.items():
+        if k in norm or norm in k:
+            return url
+            
+    clean_dish = re.sub(r"\(.*\)", "", dish_str).strip()
+    search_term = DISH_SEARCH_MAP.get(norm) or DISH_SEARCH_MAP.get(clean_dish) or clean_dish
+    queries = [search_term, search_term + " Pakistani food", clean_dish]
     for query in queries:
         try:
             r = requests.get("https://en.wikipedia.org/w/api.php", timeout=4,
